@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HCI設計論の講義資料第1回から第10回と受験レビューに準拠した演習サイト">
+  <title>HCI設計論 | 講義準拠トレーニング</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="HCI設計論トレーニング ホーム">
+      <span class="brand-mark">HCI</span>
+      <span>
+        <strong>HCI設計論</strong>
+        <small>Lecture-based training</small>
+      </span>
+    </a>
+    <nav class="top-actions" aria-label="関連ページ">
+      <a class="icon-link" href="slide_summary.html" title="重要事項まとめ">
+        <span aria-hidden="true">▤</span>
+        <span>重要事項</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <aside class="control-panel" aria-label="出題設定">
+      <section class="control-section">
+        <p class="eyebrow">Study mode</p>
+        <h1>講義準拠<br>問題演習</h1>
+        <p class="scope-note">対象は保存されているHCI講義資料の第1回〜第10回です。</p>
+      </section>
+
+      <section class="control-section">
+        <label for="modeSelect">演習モード</label>
+        <select id="modeSelect">
+          <option value="all">全範囲</option>
+          <option value="review">受験レビュー再現</option>
+          <option value="unit">講義回を指定</option>
+          <option value="weak">間違えた問題</option>
+        </select>
+      </section>
+
+      <section class="control-section" id="unitSection">
+        <label for="unitSelect">講義回</label>
+        <select id="unitSelect"></select>
+      </section>
+
+      <section class="control-section">
+        <label for="countSelect">出題数</label>
+        <select id="countSelect">
+          <option value="10">10問</option>
+          <option value="20" selected>20問</option>
+          <option value="40">40問</option>
+          <option value="all">全問</option>
+        </select>
+      </section>
+
+      <section class="control-section inline-control">
+        <div>
+          <span class="control-label">出題順</span>
+          <small>毎回並び替える</small>
+        </div>
+        <label class="switch">
+          <input id="shuffleToggle" type="checkbox" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="sr-only">問題をシャッフルする</span>
+        </label>
+      </section>
+
+      <button class="primary-button" id="startButton" type="button">
+        <span aria-hidden="true">▶</span>
+        演習を開始
+      </button>
+
+      <dl class="source-stats">
+        <div><dt>収録</dt><dd id="questionTotal">0問</dd></div>
+        <div><dt>根拠</dt><dd>講義1〜10</dd></div>
+        <div><dt>実レビュー</dt><dd id="reviewTotal">0問</dd></div>
+      </dl>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow" id="sessionLabel">Ready</p>
+          <h2 id="workspaceTitle">演習設定を選んで開始</h2>
+        </div>
+        <div class="score-box" aria-live="polite">
+          <span>正解</span>
+          <strong id="scoreText">0 / 0</strong>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="進捗">
+        <span id="progressBar"></span>
+      </div>
+
+      <article class="question-panel" id="questionPanel">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-symbol" aria-hidden="true">⌁</div>
+          <h3>講義資料に沿って確認できます</h3>
+          <p>左の設定から演習を始めてください。解答後に講義回と根拠を確認できます。</p>
+        </div>
+
+        <div id="quizContent" hidden>
+          <div class="question-meta">
+            <span class="unit-badge" id="unitBadge"></span>
+            <span class="type-badge" id="typeBadge"></span>
+            <span class="question-number" id="questionNumber"></span>
+          </div>
+          <h3 class="question-text" id="questionText"></h3>
+          <p class="instruction" id="instructionText"></p>
+          <form class="options" id="optionsForm"></form>
+
+          <div class="feedback" id="feedback" hidden>
+            <div class="feedback-title">
+              <strong id="feedbackResult"></strong>
+              <span id="feedbackSource"></span>
+            </div>
+            <p id="feedbackExplanation"></p>
+          </div>
+
+          <div class="question-actions">
+            <button class="secondary-button" id="submitButton" type="button">解答する</button>
+            <button class="primary-button compact" id="nextButton" type="button" hidden>
+              次の問題
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="result-state" id="resultState" hidden>
+          <p class="eyebrow">Session complete</p>
+          <h3 id="resultTitle"></h3>
+          <div class="result-score" id="resultScore"></div>
+          <p id="resultMessage"></p>
+          <div class="result-actions">
+            <button class="primary-button compact" id="retryButton" type="button">同じ条件でもう一度</button>
+            <button class="secondary-button" id="weakButton" type="button">間違いだけ復習</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>出典: HCI設計論 第1回〜第10回講義資料、シラバス、受験レビュー4件</p>
+    <p>資料にない内容は出題対象に含めていません。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
